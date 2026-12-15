@@ -9,7 +9,7 @@ about.html         Story, mission, core values, founder's full message
 contact.html       Contact details, enquiry form, business partner section
 css/styles.css     All styling
 js/site.js         Menu, WhatsApp links, the order list, product filter, enquiry form
-assets/            Logo and favicon
+assets/            Logo, favicon and the founder’s photo (founder.jpg, 800 × 1000 px, on the home and about pages)
 assets/products/   Square product photos, 800 × 800 px
 ```
 

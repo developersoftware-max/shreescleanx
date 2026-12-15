@@ -791,9 +791,32 @@ a:hover {
 
 .founder {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
+}
+
+.founder-photo,
+.letter-photo {
+  margin: 0;
+}
+
+.founder-photo img,
+.letter-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--soap);
+  box-shadow: 0 1px 0 var(--soap-deep), 0 30px 50px -36px rgba(21, 54, 31, 0.55);
+}
+
+.founder-photo {
+  max-width: 26rem;
+}
+
+.founder-note {
+  margin-top: 1.75rem;
 }
 
 .founder-quote {
@@ -839,6 +862,10 @@ a:hover {
 @media (max-width: 820px) {
   .founder {
     grid-template-columns: 1fr;
+  }
+
+  .founder-photo {
+    max-width: 20rem;
   }
 }
 
@@ -1112,6 +1139,20 @@ a:hover {
 .letter p {
   font-size: 1.1875rem;
   line-height: 1.7;
+}
+
+.letter-photo {
+  float: right;
+  width: 36%;
+  margin: 0.35rem 0 1.25rem 1.75rem;
+}
+
+@media (max-width: 600px) {
+  .letter-photo {
+    float: none;
+    width: min(100%, 16rem);
+    margin: 0 0 1.75rem;
+  }
 }
 
 .letter-intro {
