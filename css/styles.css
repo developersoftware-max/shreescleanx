@@ -226,11 +226,23 @@ a:hover {
 
 .wordmark {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--neem-700);
-  line-height: 0.9;
   margin-right: auto;
+}
+
+.wordmark-logo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.wordmark-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 0.9;
 }
 
 .wordmark-name {
@@ -238,6 +250,7 @@ a:hover {
   font-weight: 800;
   font-size: 1.6rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .wordmark-swoosh {
@@ -249,6 +262,44 @@ a:hover {
 
 .wordmark:hover {
   color: var(--neem-900);
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .wordmark {
+    gap: 0.45rem;
+  }
+
+  .wordmark-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .wordmark-name {
+    font-size: 1.45rem;
+  }
+
+  .wordmark-swoosh {
+    width: 100px;
+  }
+}
+
+@media (max-width: 340px) {
+  .wordmark-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wordmark-name {
+    font-size: 1.3rem;
+  }
+
+  .wordmark-swoosh {
+    width: 90px;
+  }
 }
 
 .site-nav ul {
