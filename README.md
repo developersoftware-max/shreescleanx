@@ -30,14 +30,14 @@ assets/products/   Square product photos, 800 × 800 px
 
 ## Ordering several items at once
 
-Each product has two buttons. "Order on WhatsApp" sends a message for that one item. "Add to my order" puts it on a list, shown in a bar along the bottom of every page with the number of items and the total at MRP. "View your order" opens the list, where quantities can be changed, and "Send order" opens WhatsApp with the whole list written out:
+Each product has two buttons. "Order on WhatsApp" sends a message for that one item. "Add to my order" puts it on a list, shown in a bar along the bottom of every page with the number of items and the total at MRP. "View your order" opens the list, where quantities can be changed, and "Send order" opens WhatsApp with the whole list written out, each line giving the price of one and the line total:
 
 ```
 Hello Shree's CleanX, I would like to order:
-• 2 × Golden Diva Bar (75 g) – ₹160
-• 1 × Winter Night Cream (30 g) – ₹300
-Total at MRP: ₹460
-Please confirm availability and delivery.
+• 2 × ₹80 each [Golden Diva Bar (75 g)] – ₹160
+• 1 × ₹300 each [Winter Night Cream (30 g)] – ₹300
+Total at MRP: ₹460, plus courier charges
+Please confirm availability and the courier charge.
 ```
 
 The list is kept only while the browser tab is open. Nothing is sent anywhere until the visitor presses Send in WhatsApp, and the site takes no payments.

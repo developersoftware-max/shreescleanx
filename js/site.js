@@ -124,7 +124,8 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   const message = () =>
     [
       "Hello Shree's CleanX, I would like to order:",
-      ...items.map((i) => `• ${i.qty} × ${i.name} (${i.size}) – ${rupees(i.qty * i.price)}`),
+      // Each line gives the price of one, e.g. "2 × ₹80 each [Golden Diva Bar (75 g)] – ₹160".
+      ...items.map((i) => `• ${i.qty} × ${rupees(i.price)} each [${i.name} (${i.size})] – ${rupees(i.qty * i.price)}`),
       `Total at MRP: ${rupees(totals().total)}, plus courier charges`,
       "Please confirm availability and the courier charge.",
     ].join("\n");
