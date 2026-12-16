@@ -45,11 +45,34 @@ const tickInterest = (value) => {
   });
 })();
 
-/* ---------- WhatsApp order links ---------- */
+/* ---------- WhatsApp order messages ---------- */
+const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
+
+// A product's details from its order button, e.g. "Golden Diva Bar (75 g, ₹80)".
+const parseOrder = (text) => {
+  const m = text?.match(/^(.*) \(([^,]+), ₹(\d+)\)$/);
+  return m && { name: m[1], size: m[2], price: Number(m[3]) };
+};
+
+// Each line gives the price of one, e.g. "• 2 × ₹80 each [Golden Diva Bar (75 g)] – ₹160".
+const orderMessage = (items, ask = "Please confirm availability and the courier charge.") =>
+  [
+    "Hello Shree's CleanX, I would like to order:",
+    ...items.map((i) => `• ${i.qty} × ${rupees(i.price)} each [${i.name} (${i.size})] – ${rupees(i.qty * i.price)}`),
+    `Total at MRP: ${rupees(items.reduce((n, i) => n + i.qty * i.price, 0))}, plus courier charges`,
+    ask,
+  ].join("\n");
+
+// "Order on WhatsApp" on a product: the same message, for one of that item.
 document.querySelectorAll("[data-order]").forEach((link) => {
   const product = link.getAttribute("data-order");
-  const ask = link.getAttribute("data-ask") || "Please confirm availability and the courier charge.";
-  link.href = waLink(`Hello Shree's CleanX, I would like to order the ${product}. ${ask}`);
+  const item = parseOrder(product);
+  const ask = link.getAttribute("data-ask") || undefined;
+  link.href = waLink(
+    item
+      ? orderMessage([{ ...item, qty: 1 }], ask)
+      : `Hello Shree's CleanX, I would like to order the ${product}. ${ask || "Please confirm availability and the courier charge."}`
+  );
 });
 
 document.querySelectorAll("[data-whatsapp]").forEach((link) => {
@@ -72,7 +95,6 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 
   // A spoken note for screen readers when the order changes.
   const status = document.createElement("p");
@@ -104,12 +126,11 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   };
   let items = load();
 
-  // Each product's details come from its order button, e.g. "Golden Diva Bar (75 g, ₹80)".
   const slots = [...document.querySelectorAll("[data-add-order]")]
     .map((slot) => {
       const card = slot.closest(".product[id]");
-      const m = card?.querySelector("[data-order]")?.getAttribute("data-order").match(/^(.*) \(([^,]+), ₹(\d+)\)$/);
-      return m && { slot, product: { id: card.id, name: m[1], size: m[2], price: Number(m[3]) } };
+      const item = parseOrder(card?.querySelector("[data-order]")?.getAttribute("data-order"));
+      return item && { slot, product: { id: card.id, ...item } };
     })
     .filter(Boolean);
   const catalog = new Map(slots.map(({ product }) => [product.id, product]));
@@ -121,14 +142,7 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   });
   const describe = ({ count, total }) => `${count} ${count === 1 ? "item" : "items"}, ${rupees(total)}`;
 
-  const message = () =>
-    [
-      "Hello Shree's CleanX, I would like to order:",
-      // Each line gives the price of one, e.g. "2 × ₹80 each [Golden Diva Bar (75 g)] – ₹160".
-      ...items.map((i) => `• ${i.qty} × ${rupees(i.price)} each [${i.name} (${i.size})] – ${rupees(i.qty * i.price)}`),
-      `Total at MRP: ${rupees(totals().total)}, plus courier charges`,
-      "Please confirm availability and the courier charge.",
-    ].join("\n");
+  const message = () => orderMessage(items);
 
   const stepper = (p, qty, text) => `<span class="stepper">
       <button type="button" data-act="less" data-id="${esc(p.id)}" aria-label="${

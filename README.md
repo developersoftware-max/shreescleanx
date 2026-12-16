@@ -30,7 +30,7 @@ assets/products/   Square product photos, 800 × 800 px
 
 ## Ordering several items at once
 
-Each product has two buttons. "Order on WhatsApp" sends a message for that one item. "Add to my order" puts it on a list, shown in a bar along the bottom of every page with the number of items and the total at MRP. "View your order" opens the list, where quantities can be changed, and "Send order" opens WhatsApp with the whole list written out, each line giving the price of one and the line total:
+Each product has two buttons. "Order on WhatsApp" sends a message for one of that item, in the same form as the list below (for example "• 1 × ₹80 each [Golden Diva Bar (75 g)] – ₹80"). "Add to my order" puts it on a list, shown in a bar along the bottom of every page with the number of items and the total at MRP. "View your order" opens the list, where quantities can be changed, and "Send order" opens WhatsApp with the whole list written out, each line giving the price of one and the line total:
 
 ```
 Hello Shree's CleanX, I would like to order:
