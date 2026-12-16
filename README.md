@@ -3,7 +3,7 @@
 A static four-page site: no build step and no server code. Open `index.html` in a browser, or upload the whole folder to any static host (Netlify, GitHub Pages, Hostinger, cPanel and so on).
 
 ```
-index.html         Home: hero with the Google rating, soap range with prices, a face, hair and body care section (one card per category, listing each product with its price, and a line under them for the three juices), welcome, what makes us different, founder note, ratings from Google, Justdial and magicpin, testimonials
+index.html         Home: hero with the Google rating, soap range with prices, a face, hair and body care section (one card each for face and skin care, hair care, body care and juices, listing each product with its price), welcome, what makes us different, founder note, ratings from Google, Justdial and magicpin, testimonials
 products.html      Links to five categories at the top, which stay in view under the header while you scroll and mark the category you are looking at, then: Bathing bars (all 12, with skin-type buttons that also stay in view while you browse the bars), Face and skin care (8), Hair care (3), Body care (3) and Juices (3: Aloe Vera Ras, Amla Ras and Neem Karela Jamun Ras, each ₹400 for 500 ml). Each product has a photo, price, benefits, ingredients where known, how-to-use tips where known, "Order on WhatsApp" and "Add to my order"
 about.html         Story, mission, core values, founder's full message
 contact.html       Contact details, enquiry form, business partner section

@@ -2633,15 +2633,21 @@ body.has-order {
   }
 }
 
-/* ---------- Home: face, hair and body care ---------- */
+/* ---------- Home: care products and juices ---------- */
 
 .cat-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 1100px) {
+  .cat-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .cat-media {
@@ -2699,7 +2705,7 @@ body.has-order {
   color: var(--neem-900);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .cat-list {
     grid-template-columns: minmax(0, 1fr);
     max-width: 36rem;
@@ -2757,18 +2763,10 @@ body.has-order {
   color: var(--ink-soft);
 }
 
-/* Home: the one product outside the three cards */
-.cat-also {
-  margin: 2.5rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(21, 54, 31, 0.15);
+.cat-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
-}
-
-.cat-also a {
-  color: var(--neem-900);
-  font-weight: 600;
-  text-underline-offset: 3px;
 }
 
 /* ---------- Products: the category links stay in view under the header ---------- */
