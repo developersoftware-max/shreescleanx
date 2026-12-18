@@ -536,3 +536,35 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   addEventListener("hashchange", queue);
   update();
 })();
+
+/* ---------- Gallery: the silent ingredients video plays while it is on screen ---------- */
+(() => {
+  const videos = [...document.querySelectorAll("video[data-autoplay]")];
+  if (!videos.length || !("IntersectionObserver" in window)) return;
+  // Leave it still for people who ask for less motion or less data.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+
+  videos.forEach((video) => {
+    video.muted = true;
+    let pausedByUs = false;
+    let stoppedByVisitor = false;
+    video.addEventListener("pause", () => {
+      if (pausedByUs) pausedByUs = false;
+      else stoppedByVisitor = true;
+    });
+    video.addEventListener("play", () => {
+      stoppedByVisitor = false;
+    });
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !stoppedByVisitor) {
+          video.play().catch(() => {});
+        } else if (!entry.isIntersecting && !video.paused) {
+          pausedByUs = true;
+          video.pause();
+        }
+      },
+      { threshold: 0.5 }
+    ).observe(video);
+  });
+})();

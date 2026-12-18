@@ -1,16 +1,18 @@
 # Shree's CleanX website
 
-A static four-page site: no build step and no server code. Open `index.html` in a browser, or upload the whole folder to any static host (Netlify, GitHub Pages, Hostinger, cPanel and so on).
+A static five-page site: no build step and no server code. Open `index.html` in a browser, or upload the whole folder to any static host (Netlify, GitHub Pages, Hostinger, cPanel and so on).
 
 ```
-index.html         Home: hero with the Google rating, soap range with prices, a face, hair and body care section (one card each for face and skin care, hair care, body care and juices, listing each product with its price), welcome, what makes us different, founder note, ratings from Google, Justdial and magicpin, testimonials
+index.html         Home: hero with the Google rating, soap range with prices, a face, hair and body care section (one card each for face and skin care, hair care, body care and juices, listing each product with its price), welcome, what makes us different, founder note, ratings from Google, Justdial and magicpin, testimonials, and a link to the customer videos on the gallery page
 products.html      Links to five categories at the top, which stay in view under the header while you scroll and mark the category you are looking at, then: Bathing bars (all 12, with skin-type buttons that also stay in view while you browse the bars), Face and skin care (8), Hair care (3), Body care (3) and Juices (3: Aloe Vera Ras, Amla Ras and Neem Karela Jamun Ras, each ₹400 for 500 ml). Each product has a photo, price, benefits, ingredients where known, how-to-use tips where known, "Order on WhatsApp" and "Add to my order"
 about.html         Story, mission, core values, founder's full message
+gallery.html       Two customer videos (play with sound when tapped) and a silent ingredients video that plays on a loop while it is on screen
 contact.html       Contact details, enquiry form, business partner section
 css/styles.css     All styling
-js/site.js         Menu, WhatsApp links, the order list, product filter, enquiry form
+js/site.js         Menu, WhatsApp links, the order list, product filter, enquiry form, the gallery's looping video
 assets/            The full logo (logo.jpg), the small header logo (logo-header.png), browser tab icons (favicon-32.png, icon-192.jpg, apple-touch-icon.png) and the founder’s photo (founder.jpg, 800 × 1000 px)
 assets/products/   Square product photos, 800 × 800 px
+assets/videos/     Gallery videos (MP4, upright phone video) and a still frame for each (same name, .jpg), shown before a video plays
 ```
 
 ## Things you may want to change
@@ -23,6 +25,7 @@ assets/products/   Square product photos, 800 × 800 px
 - **Ratings.** The Google (4.9 from 57 reviews), Justdial (4.8 from 50+ ratings) and magicpin (4.9 from 20+ reviews) figures are typed into `index.html`, once in the ratings row above the testimonials and once for Google under the hero. The counts are written as "50+" and "20+" so they stay true as reviews come in: change only the score, and raise a count when it passes the next ten (for example to "60+"). The star fill follows the number in each `style="--score: 4.9"`.
 - **Delivery and payment.** "We deliver across India. Courier charges are extra. Pay by UPI." appears in the green strip at the top of every page (phones show a shorter wording, "All-India delivery, courier extra. Pay by UPI."), under each product's order buttons on `products.html`, in the order list, and in the contact details on `contact.html`. The WhatsApp messages and the order list also ask you to confirm the courier charge (in `js/site.js` and the order panel). If this changes, for example to add fixed courier charges or delivery times, search all four pages for "across India". When cash on delivery starts, add it to the same lines and to `paymentAccepted` in the `<script type="application/ld+json">` block of each page.
 - **How to use and care.** The tips sit under each product on `products.html`, in its "How to use and care" section. Every bathing bar has the same tips; Coffee Craze (a scrub), Herbal Crown (hair) and the Winter Night Cream have their own. The three face packs share the steps printed on their posters; the Body Ubtan says to mix it fresh with water and use it weekly, and its other two steps (leave it on damp skin for a few minutes, rub it off gently as you rinse) are general ones. The face wash and foot cream steps are the ones printed on their packaging; the other new products have no steps yet. Edit any of them in `products.html`.
+- **Gallery videos.** Upright phone videos work best. To add one, put the MP4 and a still frame from it (same name, `.jpg`) in `assets/videos/`, then copy one of the video blocks in `gallery.html` and change the file names, caption and length. The ingredients video has had its sound removed, so it can play on its own without sound. Get permission from anyone who appears in a video before you add it.
 - **Product photos.** Every product uses a square photo from `assets/products/` (800 × 800 px). To change one, save the new photo under the same name.
 - **Enquiry form.** With no server, "Send enquiry" shows a "Send on WhatsApp" button with the enquiry already written out, addressed to +91 73025 62455. To receive enquiries by email instead, create a free form endpoint (for example at formspree.io or web3forms.com) and paste its URL into `enquiryEndpoint` at the top of `js/site.js`.
 - **Phone, WhatsApp, email.** The WhatsApp number is set once in `js/site.js` (`whatsapp`). Phone and email also appear as text in each page's footer and on `contact.html`.
