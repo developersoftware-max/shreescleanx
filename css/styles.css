@@ -2961,6 +2961,35 @@ body.has-order {
   }
 }
 
+/* Adverts: three upright videos in a row, the wide one under the first two */
+.video-grid.video-grid--adverts {
+  grid-template-columns: repeat(3, minmax(0, 18rem));
+}
+
+/* The upright adverts differ a little in shape; give them one shape so their captions line up. */
+.video-grid--adverts .video-card:not(.video-card--wide) video {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.video-grid-wide {
+  grid-column: span 2;
+}
+
+.video-card--wide {
+  max-width: none;
+}
+
+@media (max-width: 720px) {
+  .video-grid.video-grid--adverts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-grid-wide {
+    grid-column: auto;
+  }
+}
+
 /* Home: the link from the reviews to the customer videos */
 .reviews-more {
   margin: 1.5rem 0 0;
