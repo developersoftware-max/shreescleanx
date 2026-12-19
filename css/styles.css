@@ -662,16 +662,16 @@ a:hover {
   text-align: center;
 }
 
-/* Each bar sits in the same frame, so names and prices line up whatever the
-   soap's shape. The photos are cut out of their backgrounds (assets/tray/);
-   a bar without a photo yet is drawn instead. */
-.tray-photo {
+/* A real bar: its photo cut out of the background (assets/tray/), in a frame
+   the size of a drawn bar, so every bar takes the same space whatever its
+   shape. In the tray a bar without a photo yet is drawn inside the frame. */
+.bar-photo {
   display: block;
   position: relative;
   aspect-ratio: 1.5;
 }
 
-.tray-photo img {
+.bar-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -681,14 +681,14 @@ a:hover {
 }
 
 .tray-item .bar,
-.tray-photo img {
+.tray-item .bar-photo img {
   transition: transform 0.25s ease;
 }
 
 .tray-item:hover .bar,
 .tray-item:focus-visible .bar,
-.tray-item:hover .tray-photo img,
-.tray-item:focus-visible .tray-photo img {
+.tray-item:hover .bar-photo img,
+.tray-item:focus-visible .bar-photo img {
   transform: translateY(-6px) rotate(-2deg);
 }
 
@@ -1156,9 +1156,14 @@ a:hover {
   width: 100%;
 }
 
-.head-bars .bar:nth-child(1) { transform: rotate(-6deg); }
-.head-bars .bar:nth-child(2) { transform: rotate(5deg) translateY(14px); }
-.head-bars .bar:nth-child(3) { transform: rotate(3deg) translateX(30%); }
+.head-bars > :nth-child(1) { transform: rotate(-6deg); }
+.head-bars > :nth-child(2) { transform: rotate(5deg) translateY(14px); }
+.head-bars > :nth-child(3) { transform: rotate(3deg) translateX(30%); }
+
+/* On the cream page, a softer shadow in the brand green, like the drawn bars' */
+.head-bars .bar-photo img {
+  filter: drop-shadow(0 10px 9px rgba(21, 54, 31, 0.3));
+}
 
 @media (max-width: 760px) {
   .page-head-grid {
