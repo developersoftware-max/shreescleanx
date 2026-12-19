@@ -1063,14 +1063,14 @@ a:hover {
   margin-bottom: 0.75rem;
 }
 
+/* A gap, not a margin on li + li, so a hidden first item leaves no space */
 .site-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.site-footer li + li {
-  margin-top: 0.4rem;
 }
 
 .site-footer address {

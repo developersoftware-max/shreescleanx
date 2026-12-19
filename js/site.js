@@ -456,6 +456,7 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   const views = [...document.querySelectorAll("[data-view]")];
   if (!views.length) return;
   const navLinks = [...document.querySelectorAll(".site-nav a[data-route]")];
+  const footLinks = [...document.querySelectorAll(".site-footer a[data-route]")];
   const cta = document.querySelector(".cta");
   const shortcuts = { quote: ["enquiry", "bulk"], dealer: ["enquiry", "dealer"] };
   let current = null;
@@ -479,6 +480,8 @@ document.querySelectorAll("[data-year]").forEach((el) => {
         ? a.setAttribute("aria-current", "page")
         : a.removeAttribute("aria-current")
     );
+    // The footer's Explore list leaves out the page you are on.
+    footLinks.forEach((a) => (a.parentElement.hidden = a.dataset.route === view.dataset.view));
     if (cta) cta.hidden = view.hasAttribute("data-no-cta");
     if (preset) tickInterest(preset);
 
