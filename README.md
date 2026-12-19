@@ -6,12 +6,13 @@ A static five-page site: no build step and no server code. Open `index.html` in 
 index.html         Home: hero with the Google rating, soap range with prices, a face, hair and body care section (one card each for face and skin care, hair care, body care and juices, listing each product with its price), welcome, what makes us different, founder note, ratings from Google, Justdial and magicpin, testimonials, and a link to the customer videos on the gallery page
 products.html      Links to five categories at the top, which stay in view under the header while you scroll and mark the category you are looking at, then: Bathing bars (all 12, with skin-type buttons that also stay in view while you browse the bars), Face and skin care (8), Hair care (3), Body care (3) and Juices (3: Aloe Vera Ras, Amla Ras and Neem Karela Jamun Ras, each ₹400 for 500 ml). Each product has a photo, price, benefits, ingredients where known, how-to-use tips where known, "Order on WhatsApp" and "Add to my order"
 about.html         Story, mission, core values, founder's full message
-gallery.html       Two customer videos and four adverts (play with sound when tapped), and a silent ingredients video that plays on a loop while it is on screen
+gallery.html       Two customer videos and four adverts (play with sound when tapped), photos of five soaps and their boxes, and a silent ingredients video that plays on a loop while it is on screen
 contact.html       Contact details, enquiry form, business partner section
 css/styles.css     All styling
 js/site.js         Menu, WhatsApp links, the order list, product filter, enquiry form, the gallery's looping video
 assets/            The full logo (logo.jpg), the small header logo (logo-header.png), browser tab icons (favicon-32.png, icon-192.jpg, apple-touch-icon.png) and the founder’s photo (founder.jpg, 800 × 1000 px)
 assets/products/   Square product photos, 800 × 800 px
+assets/soaps/      Gallery photos of five soaps and their boxes, 900 × 675 px
 assets/videos/     Gallery videos (MP4, mostly upright phone video) and a still frame for each (same name, .jpg), shown before a video plays
 ```
 
@@ -27,6 +28,7 @@ assets/videos/     Gallery videos (MP4, mostly upright phone video) and a still 
 - **How to use and care.** The tips sit under each product on `products.html`, in its "How to use and care" section. Every bathing bar has the same tips; Coffee Craze (a scrub), Herbal Crown (hair) and the Winter Night Cream have their own. The three face packs share the steps printed on their posters; the Body Ubtan says to mix it fresh with water and use it weekly, and its other two steps (leave it on damp skin for a few minutes, rub it off gently as you rinse) are general ones. The face wash and foot cream steps are the ones printed on their packaging; the other new products have no steps yet. Edit any of them in `products.html`.
 - **Gallery videos.** Upright phone videos work best. To add one, put the MP4 and a still frame from it (same name, `.jpg`) in `assets/videos/`, then copy one of the video blocks in `gallery.html` and change the file names, caption and length. The ingredients video has had its sound removed, so it can play on its own without sound. The four adverts were made with AI tools, and the tools’ small marks in the corners have been removed; the Rice Right close-up has also had its black bars cut off. Get permission from anyone who appears in a video before you add it.
 - **Product photos.** Every product uses a square photo from `assets/products/` (800 × 800 px). To change one, save the new photo under the same name.
+- **Soap photos on the gallery page.** Each of the five soaps there has three photos in `assets/soaps/` (900 × 675 px), and its card on the products page links to them. To add a photo, save it at that size and copy one of the photo lines in `gallery.html`.
 - **Enquiry form.** With no server, "Send enquiry" shows a "Send on WhatsApp" button with the enquiry already written out, addressed to +91 73025 62455. To receive enquiries by email instead, create a free form endpoint (for example at formspree.io or web3forms.com) and paste its URL into `enquiryEndpoint` at the top of `js/site.js`.
 - **Phone, WhatsApp, email.** The WhatsApp number is set once in `js/site.js` (`whatsapp`). Phone and email also appear as text in each page's footer and on `contact.html`.
 - **Fonts** load from Google Fonts (Marcellus, Mukta, Baloo 2, Gelasio), so they need an internet connection.

@@ -2990,6 +2990,89 @@ body.has-order {
   }
 }
 
+/* Gallery: soap photos, one row per soap with its name on the left and three photos beside it.
+   On phones the photos scroll sideways, with the next one peeking in. */
+.photo-set {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid rgba(21, 54, 31, 0.14);
+}
+
+.photo-set:last-child {
+  border-bottom: 1px solid rgba(21, 54, 31, 0.14);
+}
+
+.photo-set-head h3 {
+  margin: 0;
+}
+
+.photo-set-head h3 a {
+  color: var(--neem-900);
+}
+
+.photo-set-head h3 a:hover {
+  color: var(--leaf-500);
+}
+
+.photo-set-head p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+}
+
+.photo-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.photo-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .photo-set {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .photo-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .photo-row li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Products: the link from a soap to its photos on the gallery page */
+.product .more-photos {
+  margin: -0.5rem 0 1.1rem;
+  font-size: 0.9375rem;
+}
+
 /* Home: the link from the reviews to the customer videos */
 .reviews-more {
   margin: 1.5rem 0 0;
