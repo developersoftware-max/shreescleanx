@@ -662,12 +662,33 @@ a:hover {
   text-align: center;
 }
 
-.tray-item .bar {
+/* Each bar sits in the same frame, so names and prices line up whatever the
+   soap's shape. The photos are cut out of their backgrounds (assets/tray/);
+   a bar without a photo yet is drawn instead. */
+.tray-photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.5;
+}
+
+.tray-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4));
+}
+
+.tray-item .bar,
+.tray-photo img {
   transition: transform 0.25s ease;
 }
 
 .tray-item:hover .bar,
-.tray-item:focus-visible .bar {
+.tray-item:focus-visible .bar,
+.tray-item:hover .tray-photo img,
+.tray-item:focus-visible .tray-photo img {
   transform: translateY(-6px) rotate(-2deg);
 }
 
